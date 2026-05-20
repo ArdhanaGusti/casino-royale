@@ -1,0 +1,91 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  
+  body {
+    background-color: #0a0a0f;
+    color: #e2e8f0;
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+  }
+
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: #12121a; }
+  ::-webkit-scrollbar-thumb { background: #2a2a3e; border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: #f5c518; }
+}
+
+@layer components {
+  .casino-card {
+    @apply bg-casino-card border border-casino-border rounded-2xl;
+    background: linear-gradient(145deg, #1a1a2e, #12121a);
+    box-shadow: 0 4px 24px rgba(0,0,0,0.4);
+  }
+
+  .btn-gold {
+    @apply px-6 py-3 rounded-xl font-semibold text-casino-black transition-all duration-200;
+    background: linear-gradient(135deg, #f5c518, #e8a020);
+    box-shadow: 0 0 20px rgba(245,197,24,0.3);
+  }
+  .btn-gold:hover {
+    box-shadow: 0 0 30px rgba(245,197,24,0.5);
+    transform: translateY(-1px);
+  }
+  .btn-gold:active { transform: translateY(0); }
+  .btn-gold:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+
+  .btn-secondary {
+    @apply px-6 py-3 rounded-xl font-semibold text-slate-300 border border-casino-border transition-all duration-200;
+    background: rgba(42,42,62,0.6);
+  }
+  .btn-secondary:hover { border-color: #f5c518; color: #f5c518; }
+
+  .input-field {
+    @apply w-full px-4 py-3 rounded-xl border border-casino-border bg-casino-dark text-slate-100 outline-none transition-all;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .input-field:focus { border-color: #f5c518; box-shadow: 0 0 0 2px rgba(245,197,24,0.15); }
+  .input-field::placeholder { color: #4a4a6a; }
+
+  .gold-text {
+    background: linear-gradient(135deg, #f5c518, #e8a020);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .win-glow {
+    animation: winGlow 0.5s ease-out;
+  }
+
+  .game-result-win {
+    @apply border-2 border-casino-green text-casino-green;
+    box-shadow: 0 0 20px rgba(0,200,83,0.3);
+  }
+
+  .game-result-lose {
+    @apply border-2 border-casino-red text-casino-red;
+    box-shadow: 0 0 20px rgba(244,67,54,0.2);
+  }
+}
+
+@keyframes winGlow {
+  0% { box-shadow: 0 0 0 rgba(245,197,24,0); }
+  50% { box-shadow: 0 0 40px rgba(245,197,24,0.8); }
+  100% { box-shadow: 0 0 0 rgba(245,197,24,0); }
+}
+
+/* Roulette wheel segments */
+.roulette-red { background: #c0392b; }
+.roulette-black { background: #1a1a1a; }
+.roulette-green { background: #27ae60; }
+
+/* Slot machine reels */
+.reel-spinning { animation: reelSpin 0.1s linear infinite; }
+@keyframes reelSpin {
+  from { transform: translateY(0); }
+  to { transform: translateY(-60px); }
+}
